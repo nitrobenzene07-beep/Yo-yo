@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>For You 🥹❤️</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #f1e6ff, #e5f5ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 0;
+      color: #333;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 560px;
+      padding: 35px 25px;
+      text-align: center;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(12px);
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      position: relative;
+      z-index: 5;
+      animation: cardIn 1.2s ease;
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: scale(.8) translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .top-heart {
+      font-size: 55px;
+      animation: heartbeat 1.4s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%,100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.2);
+      }
+    }
+
+    h1 {
+      margin-top: 10px;
+      font-size: 28px;
+    }
+
+    .typing {
+      margin: 18px 0;
+      min-height: 55px;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .cursor {
+      border-right: 2px solid #555;
+      animation: blink .7s infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        border-color: transparent;
+      }
+    }
+
+    /* Chemistry boxes */
+
+    .chemistry {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+
+    .element {
+      width: 72px;
+      height: 82px;
+      background: white;
+      border: 2px solid #555;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 8px 18px rgba(0,0,0,.08);
+      animation: elementFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes elementFloat {
+      0%,100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    .atomic {
+      font-size: 10px;
+      color: #888;
+    }
+
+    .symbol {
+      font-size: 27px;
+      font-weight: bold;
+    }
+
+    .element-name {
+      font-size: 10px;
+      color: #777;
+    }
+
+    .plus {
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    /* Buttons */
+
+    button {
+      border: none;
+      padding: 14px 25px;
+      border-radius: 30px;
+      background: #ff5c91;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255,92,145,.35);
+      transition: .3s;
+      margin: 6px;
+    }
+
+    button:hover {
+      transform: scale(1.07);
+    }
+
+    button:active {
+      transform: scale(.95);
+    }
+
+    .song-btn {
+      background: #8b6cff;
+    }
+
+    /* Surprise */
+
+    #surprise {
+      display: none;
+      margin-top: 25px;
+      animation: reveal 1s ease;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .big-love {
+      font-size: 32px;
+      margin: 15px 0;
+      animation: heartbeat 1.2s infinite;
+    }
+
+    .message {
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .chem-line {
+      margin: 18px 0;
+      padding: 14px;
+      border-radius: 15px;
+      background: rgba(255,220,235,.6);
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    /* YouTube player */
+
+    #youtubeBox {
+      display: none;
+      margin-top: 20px;
+      animation: reveal 1s ease;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.15);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .small {
+      font-size: 14px;
+      color: #777;
+      margin-top: 15px;
+    }
+
+    /* Floating hearts */
+
+    .heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Sparkles */
+
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      animation: sparkleAnim 1s forwards;
+      z-index: 10;
+    }
+
+    @keyframes sparkleAnim {
+      0% {
+        opacity: 1;
+        transform: scale(0);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.4);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(0) translateY(-30px);
+      }
+    }
+
+    /* Mobile */
+
+    @media(max-width:500px) {
+
+      .card {
+        padding: 30px 18px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .element {
+        width: 62px;
+        height: 72px;
+      }
+
+      .symbol {
+        font-size: 23px;
+      }
+
+      .message {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <div class="card">
+
+    <div class="top-heart">💗</div>
+
+    <h1>Oii... ek baat bolu? 🥹👉👈</h1>
+
+    <div class="typing">
+      <span id="typingText"></span>
+      <span class="cursor">&nbsp;</span>
+    </div>
+
+    <p>
+      Tumhe normal way mein bolne mein thodi sharam aa rahi hai...
+      isliye chemistry ki help le rahi hu 🧪😂
+    </p>
+
+
+    <!-- CHEMISTRY -->
+
+    <div class="chemistry">
+
+      <div class="element">
+        <div class="atomic">53</div>
+        <div class="symbol">I</div>
+        <div class="element-name">Iodine</div>
+      </div>
+
+      <div class="plus">+</div>
+
+      <div class="element">
+        <div class="atomic">92</div>
+        <div class="symbol">U</div>
+        <div class="element-name">Uranium</div>
+      </div>
+
+    </div>
+
+
+    <p>
+      Ab batao... ye equation kya keh rahi hai? 👀
+    </p>
+
+    <br>
+
+    <button onclick="showSurprise()">
+      Click karke solve karo 💌
+    </button>
+
+
+    <!-- SURPRISE -->
+
+    <div id="surprise">
+
+      <div class="big-love">
+        I ❤️ U
+      </div>
+
+      <div class="chem-line">
+        🧪 I + U = ❤️
+      </div>
+
+      <div class="message">
+
+        Accha suno... 😂👉👈
+
+        <br><br>
+
+        <b>I like you.</b> ❤️
+
+        <br>
+
+        Thoda zyada...
+
+        <br>
+
+        <b>Actually... bohot zyada. 🥹</b>
+
+        <br><br>
+
+        Aur agar chemistry mein dekhu toh...
+
+        <div class="chem-line">
+          I + U = Something Special ✨
+        </div>
+
+        Toh officially...
+
+        <br><br>
+
+        <b>
+          Will you be my favourite person? 🥹❤️
+        </b>
+
+        <br><br>
+
+        👉👈
+
+      </div>
+
+
+      <!-- SONG BUTTON -->
+
+      <br>
+
+      <button class="song-btn" onclick="playSong()">
+        🎵 Play our song
+      </button>
+
+
+      <!-- YOUTUBE -->
+
+      <div id="youtubeBox">
+
+        <p style="margin-bottom:12px;">
+          🎶 A little song for you...
+        </p>
+
+        <div class="video-wrapper">
+
+          <iframe
+            id="youtubePlayer"
+            src=""
+            title="Our song"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+
+        </div>
+
+      </div>
+
+
+      <div class="small">
+        P.S. Chemistry ka equation questionable hai,
+        but feelings bilkul genuine hain 😂❤️
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    /* ==================================
+       👇 YAHAN YOUTUBE VIDEO ID DALO
+       ================================== */
+
+    const YOUTUBE_VIDEO_ID = "PASTE_VIDEO_ID_HERE";
+
+
+    /* ==================================
+       TYPING ANIMATION
+       ================================== */
+
+    const text =
+      "Tumhe pata hai... tum mere liye thode se special ho. 👉👈";
+
+    let index = 0;
+
+    function typeText() {
+
+      if(index < text.length) {
+
+        document.getElementById("typingText").textContent +=
+          text.charAt(index);
+
+        index++;
+
+        setTimeout(typeText, 55);
+      }
+    }
+
+    typeText();
+
+
+    /* ==================================
+       SURPRISE
+       ================================== */
+
+    function showSurprise() {
+
+      document.getElementById("surprise").style.display =
+        "block";
+
+      document.querySelector(".card button").textContent =
+        "Equation solved! 🥹❤️";
+
+      for(let i = 0; i < 45; i++) {
+        setTimeout(createHeart, i * 60);
+      }
+
+      for(let i = 0; i < 35; i++) {
+        setTimeout(createSparkle, i * 50);
+      }
+    }
+
+
+    /* ==================================
+       YOUTUBE SONG
+       ================================== */
+
+    function playSong() {
+
+      if(YOUTUBE_VIDEO_ID === "PASTE_VIDEO_ID_HERE") {
+
+        alert(
+          "Pehle code mein YouTube Video ID paste karo 🎵❤️"
+        );
+
+        return;
+      }
+
+      const player =
+        document.getElementById("youtubePlayer");
+
+      const box =
+        document.getElementById("youtubeBox");
+
+      box.style.display = "block";
+
+      player.src =
+        "https://www.youtube.com/embed/" +
+        YOUTUBE_VIDEO_ID +
+        "?autoplay=1&rel=0";
+
+      for(let i = 0; i < 20; i++) {
+        setTimeout(createHeart, i * 80);
+      }
+    }
+
+
+    /* ==================================
+       HEARTS
+       ================================== */
+
+    function createHeart() {
+
+      const heart =
+        document.createElement("div");
+
+      heart.className = "heart";
+
+      const emojis = [
+        "❤️",
+        "💗",
+        "💕",
+        "💖",
+        "💘",
+        "🥹",
+        "🫶"
+      ];
+
+      heart.textContent =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+      heart.style.left =
+        Math.random() * 100 + "vw";
+
+      heart.style.fontSize =
+        (15 + Math.random() * 22) + "px";
+
+      heart.style.animationDuration =
+        (3 + Math.random() * 4) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+
+    /* ==================================
+       SPARKLES
+       ================================== */
+
+    function createSparkle() {
+
+      const sparkle =
+        document.createElement("div");
+
+      sparkle.className = "sparkle";
+
+      sparkle.textContent = "✨";
+
+      sparkle.style.left =
+        Math.random() * 100 + "vw";
+
+      sparkle.style.top =
+        Math.random() * 100 + "vh";
+
+      sparkle.style.fontSize =
+        (12 + Math.random() * 20) + "px";
+
+      document.body.appendChild(sparkle);
+
+      setTimeout(() => {
+        sparkle.remove();
+      }, 1000);
+    }
+
+  </script>
+
+</body>
+</html>
